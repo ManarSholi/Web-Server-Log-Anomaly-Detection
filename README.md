@@ -15,3 +15,16 @@ sbt "runMain producer.Producer --rate 500"
 Options: --rate (requests per second, 500 to 5000), --duration (seconds, 0 = forever),
 --burst-rate (default 3000), --dry-run (print only, no Kafka).
 Type a and Enter while it runs to start a 10-second attack burst.
+
+## Data Sample
+data/sample.jsonl is a sample of the generated Apache-style logs (1,000 events).
+Create a new one with sbt "runMain producer.SampleWriter 1000 data/sample.jsonl"
+
+
+## Run the Spark stream
+Needs the containers (`docker compose up -d`) and the producer running.
+sbt "runMain streaming.StreamApp"
+
+In IntelliJ: run `streaming.StreamApp` and add the VM options from `build.sbt` (`run / javaOptions`).
+Every 5 seconds it prints the number of rows of the micro-batch, the offsets per partition and 5 rows.
+The checkpoint folder `checkpoint/step4` stores Spark's position in the Kafka topic.

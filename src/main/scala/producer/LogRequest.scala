@@ -9,14 +9,5 @@ case class LogRequest(
                      answerSize: Int,
                      isAttack: Boolean
                    ) {
-  def toJson: String =
-    s"""{
-       |"ip": "$ip",
-       |"timestamp": "$timestamp",
-       |"method": "$method",
-       |"url": "$url",
-       |"status": $statusCode,
-       |"bytes": $answerSize,
-       |"attack": $isAttack
-       |}""".stripMargin
+  def toJson: String = s"""{"ip":"$ip","timestamp":"$timestamp","method":"$method","url":"$url","status":$statusCode,"bytes":$answerSize,"attack":$isAttack}""".stripMargin
 }
