@@ -34,3 +34,7 @@ Run: sbt "runMain streaming.WindowApp"   (Kafka and MongoDB must be running)
 Indexes (once, in mongosh, database weblogs):
     db.window_counts.createIndex({ window_start: 1, ip: 1 })
     db.alerts.createIndex({ window_start: 1, ip: 1 })
+
+• Run order: WindowApp, then SketchApp, then the producer.
+• Results appear after about one minute.
+• Mongo runs on host port 27018 and the database is weblogs.
