@@ -8,7 +8,8 @@ lazy val root = (project in file("."))
     name := "web-server-log-anomaly-detection",
     libraryDependencies ++= Seq(
       "org.apache.spark" %% "spark-sql"            % sparkVersion,
-      "org.apache.spark" %% "spark-sql-kafka-0-10" % sparkVersion
+      "org.apache.spark" %% "spark-sql-kafka-0-10" % sparkVersion,
+      "org.mongodb.spark" %% "mongo-spark-connector" % "11.1.0"
     ),
     run / fork := true,
     run / connectInput := true,

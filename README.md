@@ -28,3 +28,9 @@ sbt "runMain streaming.StreamApp"
 In IntelliJ: run `streaming.StreamApp` and add the VM options from `build.sbt` (`run / javaOptions`).
 Every 5 seconds it prints the number of rows of the micro-batch, the offsets per partition and 5 rows.
 The checkpoint folder `checkpoint/step4` stores Spark's position in the Kafka topic.
+
+## Windows and MongoDB
+Run: sbt "runMain streaming.WindowApp"   (Kafka and MongoDB must be running)
+Indexes (once, in mongosh, database weblogs):
+    db.window_counts.createIndex({ window_start: 1, ip: 1 })
+    db.alerts.createIndex({ window_start: 1, ip: 1 })

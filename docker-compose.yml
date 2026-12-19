@@ -21,7 +21,7 @@ services:
     image: mongo:7
     container_name: pro-mongo
     ports:
-      - "27017:27017"
+      - "27018:27017"
     volumes:
       - mongo-data:/data/db
   mongo-express:
