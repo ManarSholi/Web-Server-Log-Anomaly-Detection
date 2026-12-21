@@ -12,10 +12,10 @@ object Producer {
     @volatile private var burstUntil: Long = 0L
     @volatile private var attackers: Array[String] = Array.empty
 
-    private def startBurst(seconds: Int): Unit = {
+    private def startBurst(): Unit = {
         attackers = Generator.attackers(3)
-        burstUntil = System.currentTimeMillis() + seconds * 1000L
-        println(s"BURST started for $seconds s from ${attackers.mkString(", ")}")
+        burstUntil = System.currentTimeMillis() + 15000
+        println(s"BURST started from ${attackers.mkString(", ")}")
     }
 
     private def createKafkaProducer(bootstrap: String): KafkaProducer[String, String] = {
@@ -31,6 +31,7 @@ object Producer {
     }
 
     def main(args: Array[String]): Unit = {
+        ControlWatcher.start(() => startBurst())
         // Read Options
         val dryRun = args.contains("--dry-run")
         val options = args.filterNot(_ == "--dry-run").
@@ -73,7 +74,7 @@ object Producer {
         val keyboard = new Thread(() => {
             var line = scala.io.StdIn.readLine()
             while (line != null) {
-                if (line.trim == "a") startBurst(burstSeconds)
+                if (line.trim == "a") startBurst()
                 line = scala.io.StdIn.readLine()
             }
         })

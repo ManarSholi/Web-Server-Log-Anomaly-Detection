@@ -38,3 +38,23 @@ Indexes (once, in mongosh, database weblogs):
 • Run order: WindowApp, then SketchApp, then the producer.
 • Results appear after about one minute.
 • Mongo runs on host port 27018 and the database is weblogs.
+
+
+### Steps to run APP:
+1. Delete the sketch folder in checkpoint/sketch 
+2. run:
+   cd "D:\Scala\Web Server Log Anomaly Detection"
+   docker compose up -d
+   docker ps
+3. Run WindowApp
+4. Run SketchApp
+5. Run the Producer
+6. Start the Dashboard
+   cd "D:\Scala\Web Server Log Anomaly Detection\dashboard"
+   .venv\Scripts\Activate.ps1
+   streamlit run app.py
+
+7. Open http://localhost:8501
+8. Mongo Express (http://localhost:8081, database weblogs). 
+9. Access Mongo collection:
+   docker exec -it pro-mongo mongosh weblogs
